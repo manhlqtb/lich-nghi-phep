@@ -36,7 +36,7 @@ body{background:linear-gradient(170deg,#e0ebf7,#f6f9fc 55%);min-height:100vh;col
 <div class="row"><button type="button" id="cancelKey">Hủy</button><button class="yes" id="saveKey">Lưu</button></div>
 </form></dialog>
 <p id="past" hidden><b id="pastLabel"></b> <button id="allPeople">Xem tất cả</button></p><h2 id="heading"></h2><select id="filter" aria-label="Lọc trạng thái"><option>Tất cả</option><option>CHỜ DUYỆT</option><option>ĐÃ DUYỆT</option><option>TỪ CHỐI</option><option>ĐÃ HỦY</option></select><select id="kindFilter" aria-label="Lọc loại đơn"><option>Tất cả loại đơn</option><option>Nghỉ phép</option><option>Đi trễ</option><option>Về sớm</option></select><div id="history"></div></section>
-<button id="installBtn" hidden>Cài Lịch nghỉ phép lên điện thoại</button><details id="install"><summary>Thêm vào màn hình chính</summary><p>Mở bằng Safari hoặc Chrome bên ngoài Zalo.</p><p><b>iPhone</b> • Trong Safari chọn Chia sẻ → Thêm vào MH chính → bật Mở dưới dạng ứng dụng web nếu có → Thêm.</p><p><b>Android</b> • Trong Chrome chọn ⋮ → Thêm vào màn hình chính → Cài đặt hoặc Tạo lối tắt.</p></details><footer>Nghỉ ốm và việc khẩn cấp vui lòng báo trực tiếp quản lý. Đăng xuất sau khi dùng máy chung. · V6.5</footer></main>
+<button id="installBtn" hidden>Cài Lịch nghỉ phép lên điện thoại</button><details id="install"><summary>Thêm vào màn hình chính</summary><p>Mở bằng Safari hoặc Chrome bên ngoài Zalo.</p><p><b>iPhone</b> • Trong Safari chọn Chia sẻ → Thêm vào MH chính → bật Mở dưới dạng ứng dụng web nếu có → Thêm.</p><p><b>Android</b> • Trong Chrome chọn ⋮ → Thêm vào màn hình chính → Cài đặt hoặc Tạo lối tắt.</p></details><footer>Nghỉ ốm và việc khẩn cấp vui lòng báo trực tiếp quản lý. Đăng xuất sau khi dùng máy chung. · V6.6</footer></main>
 <script>
 const $=id=>document.getElementById(id)
 let data,pick=[],token='',busy=false
@@ -74,12 +74,29 @@ function run(p={action:'view'}){
  lock(true);notice('Đang xử lý…')
  post({method:'api',token,payload:p}).then(render).catch(fail)
 }
+let warmSalt=null
+$('uid').onblur=()=>{
+ const id=$('uid').value.trim().toUpperCase()
+ if(!configured||busy||!/^(ADMIN|NV[0-9]{2,6})$/.test(id))return
+ if(warmSalt?.id===id&&Date.now()-warmSalt.at<30000)return
+ warmSalt={id,at:Date.now(),promise:post({method:'salt',id}).catch(()=>null)}
+}
+async function enterApp(id,password){
+ const pending=warmSalt
+ warmSalt=null
+ const salt=pending?.id===id&&Date.now()-pending.at<30000?await pending.promise:null
+ const key=salt===null?await proof(id,password):salt?await derive(id,password,salt):password
+ const result=await post({method:'login',id,key,withView:true})
+ if(typeof result==='string'){token=result;lock(false);run();return}
+ token=result.token
+ render(result.view)
+}
 $('auth').onsubmit=e=>{
  e.preventDefault();if(busy)return
  lock(true);notice('Đang đăng nhập…')
  const k=$('pwd').value.trim();$('pwd').value=''
  const id=$('uid').value.trim().toUpperCase()
- proof(id,k).then(key=>post({method:'login',id,key})).then(t=>{token=t;lock(false);run()}).catch(fail)
+ enterApp(id,k).catch(fail)
 }
 $('exit').onclick=()=>{const t=token;clearSession();post({method:'api',token:t,payload:{action:'logout'}}).catch(()=>notice('Đã thoát trên máy. Phiên máy chủ sẽ tự hết hạn.'))}
 $('reload').onclick=()=>run()
@@ -313,7 +330,6 @@ async function post(req){
  return json.value
 }
 if(!configured){$('state').textContent='Hệ thống chưa nhận đơn thật. Anh chị có thể dùng thử với dữ liệu mẫu.';$('auth').hidden=true;$('demo').hidden=false}
-else post({method:'ping'}).then(v=>{if(v!=='LHSM-V5')throw Error('Kiểm tra phiên bản máy chủ.')}).catch(e=>$('state').textContent=e.message)
 let promptInstall
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstall=e;$('installBtn').hidden=false})
 $('installBtn').onclick=async()=>{if(promptInstall){await promptInstall.prompt();promptInstall=null;$('installBtn').hidden=true}}
