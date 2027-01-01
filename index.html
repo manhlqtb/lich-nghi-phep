@@ -36,7 +36,7 @@ body{background:linear-gradient(170deg,#e0ebf7,#f6f9fc 55%);min-height:100vh;col
 <div class="row"><button type="button" id="cancelKey">Hủy</button><button class="yes" id="saveKey">Lưu</button></div>
 </form></dialog>
 <p id="past" hidden><b id="pastLabel"></b> <button id="allPeople">Xem tất cả</button></p><h2 id="heading"></h2><select id="filter" aria-label="Lọc trạng thái"><option>Tất cả</option><option>CHỜ DUYỆT</option><option>ĐÃ DUYỆT</option><option>TỪ CHỐI</option><option>ĐÃ HỦY</option></select><select id="kindFilter" aria-label="Lọc loại đơn"><option>Tất cả loại đơn</option><option>Nghỉ phép</option><option>Đi trễ</option><option>Về sớm</option></select><div id="history"></div></section>
-<button id="installBtn" hidden>Cài Lịch nghỉ phép lên điện thoại</button><details id="install"><summary>Thêm vào màn hình chính</summary><p>Mở bằng Safari hoặc Chrome bên ngoài Zalo.</p><p><b>iPhone</b> • Trong Safari chọn Chia sẻ → Thêm vào MH chính → bật Mở dưới dạng ứng dụng web nếu có → Thêm.</p><p><b>Android</b> • Trong Chrome chọn ⋮ → Thêm vào màn hình chính → Cài đặt hoặc Tạo lối tắt.</p></details><footer>Nghỉ ốm và việc khẩn cấp vui lòng báo trực tiếp quản lý. Đăng xuất sau khi dùng máy chung. · V6.4</footer></main>
+<button id="installBtn" hidden>Cài Lịch nghỉ phép lên điện thoại</button><details id="install"><summary>Thêm vào màn hình chính</summary><p>Mở bằng Safari hoặc Chrome bên ngoài Zalo.</p><p><b>iPhone</b> • Trong Safari chọn Chia sẻ → Thêm vào MH chính → bật Mở dưới dạng ứng dụng web nếu có → Thêm.</p><p><b>Android</b> • Trong Chrome chọn ⋮ → Thêm vào màn hình chính → Cài đặt hoặc Tạo lối tắt.</p></details><footer>Nghỉ ốm và việc khẩn cấp vui lòng báo trực tiếp quản lý. Đăng xuất sau khi dùng máy chung. · V6.5</footer></main>
 <script>
 const $=id=>document.getElementById(id)
 let data,pick=[],token='',busy=false
@@ -117,13 +117,14 @@ async function proof(id,key){
  const salt=await post({method:'salt',id})
  return salt?derive(id,key,salt):key
 }
+const MIN_PASSWORD=6
 let task=null,personFilter=''
 function openKey(action,id,title,name='',person=''){
  const owner=action==='ownerPassword'||action==='selfPassword'
  task={action,id,name,person,version:data.people?.find(x=>x.id===id)?.version}
  $('updateKey').reset();$('pwtitle').textContent=title
  $('oldLabel').hidden=!owner;$('oldKey').required=owner
- $('pwhelp').textContent='Dùng cụm từ dễ nhớ từ '+(data.admin&&owner?12:8)+' ký tự, tối đa 100 ký tự.'+(owner?' Sau khi đổi, bạn cần đăng nhập lại.':' Chỉ gửi riêng cho nhân viên này.')
+ $('pwhelp').textContent='Dùng cụm từ dễ nhớ từ '+MIN_PASSWORD+' ký tự, tối đa 100 ký tự.'+(owner?' Sau khi đổi, bạn cần đăng nhập lại.':' Chỉ gửi riêng cho nhân viên này.')
  $('pwerror').textContent='';$('seeKey').onchange()
  $('credentials').showModal();$(owner?'oldKey':'newKey').focus()
 }
@@ -137,7 +138,7 @@ $('updateKey').onsubmit=async e=>{
  e.preventDefault();if(busy||!task)return
  const p={...task},key=$('newKey').value,old=$('oldKey').value,owner=p.action==='ownerPassword'||p.action==='selfPassword'
  const error=s=>$('pwerror').textContent=s
- if(key!==key.trim()||Array.from(key).length<(data.admin&&owner?12:8)||key.length>100)return error('Kiểm tra độ dài và bỏ khoảng trắng ở đầu, cuối.')
+ if(key!==key.trim()||Array.from(key).length<MIN_PASSWORD||key.length>100)return error('Mật khẩu cần từ '+MIN_PASSWORD+' đến 100 ký tự và không có khoảng trắng ở đầu hoặc cuối.')
  if(key!==$('repeatKey').value)return error('Hai mật khẩu mới chưa khớp.')
  if(owner&&old===key)return error('Chọn mật khẩu khác mật khẩu cũ.')
  lock(true);$('credentials').inert=true;error('Đang lưu…')
