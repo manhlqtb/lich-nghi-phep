@@ -4,7 +4,7 @@
 main{max-width:580px}article{padding:14px 0;border-top:1px solid #d8e6e3;overflow-wrap:anywhere}article button{margin:5px 6px 0 0;font-size:14px;padding:9px}.yes{color:white;background:#007465}.no{background:#fff0eb;color:#a23612}summary{cursor:pointer;font-weight:650;padding:10px 0}#balance{color:#08634e;font-weight:600}#msg{overflow-wrap:anywhere}#msg:empty{display:none}#grid button{padding:10px 0}.pending{background:#7655ab;color:white}button:focus-visible{outline:3px solid #eb904e}#tools{position:sticky;top:0;background:white;padding:8px 0;z-index:1}h2{font-size:18px}form{margin:0}
 #types{display:flex;gap:5px;margin:14px 0}#types button{flex:1;padding:12px 3px;font-size:14px}#types [aria-pressed=true]{background:#075754;color:white}textarea{width:100%;border-radius:12px;background:#eef3f4;padding:12px;font:inherit;border:0;margin:8px 0;resize:vertical}#hours{background:#f5f9f9;border-radius:14px;padding:16px}#hours p{font-size:14px}article p{white-space:pre-wrap;background:#f1f7f5;padding:10px;border-radius:10px}#kindFilter{margin-top:6px}
 body{background:linear-gradient(170deg,#e0ebf7,#f6f9fc 55%);min-height:100vh;color:#112d4a;font-size:16px}main{margin:0 auto;padding:clamp(10px,4vw,22px) 12px max(24px,env(safe-area-inset-bottom))}header{background:radial-gradient(ellipse at 10% 0%,#075680,#052449 65%);border-bottom:3px solid #ecba57;padding:22px 18px;display:flex;align-items:center;gap:14px}header img{border-radius:22%;width:clamp(75px,22vw,108px);box-shadow:0 5px 14px #00142a88}header small{color:#ffda8b;font-size:11px}#intro{font-size:13px;line-height:1.45}h1{line-height:1.18;font-size:26px;margin:5px 0 9px}section{box-shadow:0 5px 20px #1848760c;padding:18px}#login h2{margin:0 0 12px;font-size:21px}input,textarea,select{background:#f1f5fa;border:1px solid #dce5ee;font-size:16px}.cta,#types [aria-pressed=true]{background:#063768}.cta{margin-top:9px;padding:14px}#tools{font-size:13px;flex-wrap:wrap}#tools b{font-size:15px;overflow-wrap:anywhere}#types button{padding:14px 0;font-size:13px}#install{padding:8px 14px;margin-bottom:12px;border:1px solid #cfddea;border-radius:16px;background:#fff;font-size:14px}#install summary{color:#034478}#install p{line-height:1.6}#installBtn{background:#0a447a;color:white;width:100%;margin:6px 0}footer{color:#485d71}#state{font-size:14px;color:#8d3f11}#grid button{min-height:42px}#grid{gap:3px}#types{gap:3px}#panel{padding:14px}#info{font-size:14px}#slot{margin:4px}#hours{padding:12px}#balance{font-size:14px}#uid{text-transform:uppercase}@media(display-mode:standalone){#install{display:none}}#admin details{border:1px solid #dde6ed;margin:12px 0;border-radius:14px;padding:8px 12px}#admin summary{color:#123f63}#credentials{border:0;border-radius:18px;width:min(92%,440px);color:#133954;padding:20px;max-height:90dvh}#credentials::backdrop{background:#061c37aa}#credentials h2{margin-top:0}#credentials input{font-size:16px}#credentials p,#add p{font-size:14px;color:#476076}#credentials #pwerror{color:#a12b21}#admin .adminBtn{width:100%;margin:5px 0;border:1px solid #b1ccdb;background:#f0f7ff;color:#153e65}#credentials [hidden]{display:none}.see{font-size:14px;display:flex;align-items:center;gap:8px}.see input{width:auto}#slot{width:100%;margin:4px 0 8px}#list article,#trash article{padding:10px 0}#credentials button{padding:12px}#credentials .row button{flex:1}
-</style><main><header><img src="./192.png" alt=""><div><small>LÀNG HẢI SẢN MIX</small><h1>Lịch nghỉ phép</h1><div id="intro">Nghỉ phép • Đi trễ • Về sớm</div></div></header>
+#added{background:#e0f6ed;color:#095746;border-radius:10px;padding:10px 12px;margin:4px 0 12px;font-size:14px}#person{scroll-margin-top:140px}</style><main><header><img src="./192.png" alt=""><div><small>LÀNG HẢI SẢN MIX</small><h1>Lịch nghỉ phép</h1><div id="intro">Nghỉ phép • Đi trễ • Về sớm</div></div></header>
 <section id="login"><h2>Đăng nhập</h2><p id="state"></p><a id="demo" hidden href="./demo.html">Dùng thử với tài khoản mẫu →</a><form id="auth"><label>Mã tài khoản<input id="uid" autocomplete="username" required placeholder="Ví dụ NV01"></label><label>Mật khẩu riêng<input id="pwd" type="password" autocomplete="current-password" required></label><button class="cta">Đăng nhập</button></form></section>
 <p id="msg" role="status"></p>
 <section id="panel" hidden><div id="tools" class="row"><b id="who"></b><button id="reload">Cập nhật</button><button id="exit">Thoát</button></div>
@@ -22,7 +22,7 @@ body{background:linear-gradient(170deg,#e0ebf7,#f6f9fc 55%);min-height:100vh;col
 <div id="admin" hidden>
 <button id="owner" class="adminBtn">Đổi mật khẩu ADMIN</button>
 <details id="accounts"><summary id="summary">Quản lý nhân sự</summary>
-<form id="add"><label>Tên nhân viên<input id="person" required maxlength="70" autocomplete="off"></label>
+<div id="added" role="status" aria-live="polite" hidden></div><form id="add"><label>Tên nhân viên<input id="person" required maxlength="70" autocomplete="off"></label>
 <label>Mã nhân viên<select id="slot"></select></label>
 <button class="cta">Thêm nhân viên</button><p>Chọn mã trống hoặc tạo mã mới, sau đó đặt mật khẩu riêng.</p></form>
 <div id="list"></div><details id="removed"><summary>Nhân viên đã xóa</summary><div id="trash"></div></details></details></div>
@@ -36,7 +36,7 @@ body{background:linear-gradient(170deg,#e0ebf7,#f6f9fc 55%);min-height:100vh;col
 <div class="row"><button type="button" id="cancelKey">Hủy</button><button class="yes" id="saveKey">Lưu</button></div>
 </form></dialog>
 <h2 id="heading"></h2><select id="filter" aria-label="Lọc trạng thái"><option>Tất cả</option><option>CHỜ DUYỆT</option><option>ĐÃ DUYỆT</option><option>TỪ CHỐI</option><option>ĐÃ HỦY</option></select><select id="kindFilter" aria-label="Lọc loại đơn"><option>Tất cả loại đơn</option><option>Nghỉ phép</option><option>Đi trễ</option><option>Về sớm</option></select><div id="history"></div></section>
-<button id="installBtn" hidden>Cài Lịch nghỉ phép lên điện thoại</button><details id="install"><summary>Thêm vào màn hình chính</summary><p>Mở bằng Safari hoặc Chrome bên ngoài Zalo.</p><p><b>iPhone</b> • Trong Safari chọn Chia sẻ → Thêm vào MH chính → bật Mở dưới dạng ứng dụng web nếu có → Thêm.</p><p><b>Android</b> • Trong Chrome chọn ⋮ → Thêm vào màn hình chính → Cài đặt hoặc Tạo lối tắt.</p></details><footer>Nghỉ ốm và việc khẩn cấp vui lòng báo trực tiếp quản lý. Đăng xuất sau khi dùng máy chung.</footer></main>
+<button id="installBtn" hidden>Cài Lịch nghỉ phép lên điện thoại</button><details id="install"><summary>Thêm vào màn hình chính</summary><p>Mở bằng Safari hoặc Chrome bên ngoài Zalo.</p><p><b>iPhone</b> • Trong Safari chọn Chia sẻ → Thêm vào MH chính → bật Mở dưới dạng ứng dụng web nếu có → Thêm.</p><p><b>Android</b> • Trong Chrome chọn ⋮ → Thêm vào màn hình chính → Cài đặt hoặc Tạo lối tắt.</p></details><footer>Nghỉ ốm và việc khẩn cấp vui lòng báo trực tiếp quản lý. Đăng xuất sau khi dùng máy chung. · V6.2</footer></main>
 <script>
 const $=id=>document.getElementById(id)
 let data,pick='',token='',busy=false
@@ -62,6 +62,7 @@ $('hours').onsubmit=e=>{
  if(confirm(kind+' • '+fmt(day)+' • '+time+' — Gửi quản lý duyệt?'))run({action:'hour',kind,day,time,note})
 }
 function clearSession(){
+ syncNo++;showAdded('')
  $('credentials').close();$('updateKey').reset();$('trash').replaceChildren();$('removed').open=false;$('pwtitle').textContent='';data=null;token='';pick='';$('login').hidden=false;$('panel').hidden=true
  for(const k of ['grid','list','slot','history','who','balance','info','month','heading','summary'])$(k).replaceChildren()
  setKind('Nghỉ phép');$('kindFilter').selectedIndex=0;$('auth').reset();$('add').reset();$('count').value='1';$('filter').selectedIndex=0;$('accounts').open=false
@@ -144,15 +145,70 @@ $('updateKey').onsubmit=async e=>{
  p.salt=hex(crypto.getRandomValues(new Uint8Array(16)))
  p.verifier=await derive(p.id,key,p.salt)
  const result=await post({method:'api',token,payload:p})
- $('credentials').close();render(result)
- }catch(e){if(e.message.includes('Hết phiên'))fail(e);else error(e.message)}
+ if(['activate','add'].includes(p.action)){
+   await finishAdd(p,result,false)
+ }else{$('credentials').close();render(result)}
+ }catch(e){
+   if(e.message.includes('Hết phiên'))fail(e)
+   else if(['activate','add'].includes(p.action)&&/đã được gán|đã thay đổi|tải lại danh sách|Chưa kết nối/.test(e.message)){
+     try{await finishAdd(p,null,true)}catch(err){if(err.message.includes('Hết phiên'))fail(err);else error('Chưa xác minh được kết quả. Kiểm tra kết nối trước khi gửi lại.')}
+   }else error(e.message)
+ }
  finally{lock(false);$('credentials').inert=false}
 }
+let syncNo=0
+function showAdded(text){
+ $('added').textContent=text;$('added').hidden=!text
+}
+function nextSlot(after=''){
+ const options=Array.from($('slot').options).filter(o=>o.value!=='new')
+ const next=options.find(o=>Number(o.value.slice(2))>Number(after.slice(2)))||options[0]
+ $('slot').value=next?next.value:'new'
+ return next?next.value:'NV'+String(data.people.length+1).padStart(2,'0')
+}
+async function finishAdd(p,result,check){
+ ++syncNo
+ let latest=result
+ try{latest=await post({method:'api',token,payload:{action:'view'}})}
+ catch(err){if(!result||err.message.includes('Hết phiên'))throw err}
+ const row=latest.people.find(x=>x.id===p.id&&x.name)
+ const same=row&&row.name.normalize('NFC').replace(/\s+/g,' ').trim()===p.name.normalize('NFC').replace(/\s+/g,' ').trim()
+ $('credentials').close()
+ render({...latest,message:''})
+ $('accounts').open=true
+ const next=nextSlot(row?p.id:'')
+ if(!row||check&&!same)$('person').value=p.name
+ const text=!row?'Chưa thấy '+p.id+' trong danh sách đã cấp. Kiểm tra lại trước khi lưu.':
+ check?(same?p.id+' đã có tên '+row.name+'. Không tạo lại.':p.id+' đã được gán cho '+row.name+'. Chưa lưu nhân viên vừa nhập.'):'Đã thêm '+row.name+' • '+row.id+'.'
+ showAdded(text+' Mã tiếp theo: '+next+'.')
+ $('person').focus({preventScroll:true})
+ $('added').scrollIntoView({block:'center'})
+}
+async function refreshPeople(){
+ if(!data?.admin||busy||!$('accounts').open||$('credentials').open||document.hidden)return
+ const prev=data,seq=++syncNo,session=token
+ try{
+ const fresh=await post({method:'api',token,payload:{action:'view'}})
+ if(seq!==syncNo||session!==token||busy||prev!==data||$('credentials').open||!$('accounts').open)return
+ if(JSON.stringify(fresh.people)===JSON.stringify(prev.people))return
+ const draft=$('person').value,code=$('slot').value
+ data=fresh;people()
+ const next=nextSlot()
+ if(draft&&code!=='new'&&Array.from($('slot').options).some(o=>o.value===code))$('slot').value=code
+ const taken=fresh.people.find(x=>x.id===code&&x.name)
+ if(draft&&(!taken||draft.trim()!==taken.name))$('person').value=draft
+ showAdded(taken?code+' đã được gán. Mã tiếp theo: '+next+'.':'Đã cập nhật danh sách nhân viên.')
+ }catch(e){if(seq===syncNo&&session===token&&!busy&&e.message.includes('Hết phiên'))fail(e)}
+}
+$('accounts').addEventListener('toggle',refreshPeople)
+document.addEventListener('visibilitychange',refreshPeople)
+window.addEventListener('focus',refreshPeople)
 function people(){
+ showAdded('')
  $('list').replaceChildren();$('trash').replaceChildren();$('slot').replaceChildren();$('person').value=''
  $('summary').textContent='Quản lý nhân sự • '+data.people.filter(x=>x.enabled).length+' đang hoạt động'
  const mk=(a,label,fn,cls='')=>{const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;a.append(b)}
- for(const x of data.people){
+ for(const x of [...data.people].sort((a,b)=>Number(a.id.slice(2))-Number(b.id.slice(2)))){
  if(!x.name){$('slot').add(new Option(x.id,x.id));continue}
  const label=x.id+' • '+x.name
  if(x.removed){const a=article('trash',label);mk(a,'Khôi phục',()=>openKey('restore',x.id,'Khôi phục '+label));continue}
@@ -163,6 +219,7 @@ function people(){
  }
  const next='NV'+String(data.people.length+1).padStart(2,'0')
  $('slot').add(new Option('Tạo mã mới • '+next,'new'))
+ nextSlot()
  if(!$('trash').children.length)$('trash').textContent='Chưa có nhân viên đã xóa.'
 }
 $('add').onsubmit=e=>{e.preventDefault();const id=$('slot').value,name=$('person').value.trim(),fresh=id==='new',code=fresh?'NV'+String(data.people.length+1).padStart(2,'0'):id;openKey(fresh?'add':'activate',code,'Thêm '+name+' • '+code,name)}
