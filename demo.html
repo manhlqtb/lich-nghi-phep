@@ -1,0 +1,253 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lịch nghỉ phép • Làng Hải Sản Mix</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f4;font:15px/1.5 system-ui;color:#173b40}main{max-width:520px;margin:24px auto;padding:14px}header,section{background:white;border-radius:20px;padding:20px;margin-bottom:12px}header{background:#073e45;color:white}small{font-weight:bold;letter-spacing:1px;color:#8be6c7}h1{margin:6px 0;font-size:26px}button,input,select{padding:12px;border:0;border-radius:11px;font:inherit;color:inherit;background:#eef3f4;max-width:100%}button{cursor:pointer;font-weight:650}button:disabled{opacity:.45}input{width:100%;margin:8px 0}b{font-size:17px}.cta{background:#007465;color:white;width:100%}.row{display:flex;align-items:center;justify-content:space-between;gap:5px}#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:16px 0;font-size:13px}#grid button{padding:11px 0;font-size:15px}.free{background:#d8f6e9;color:#08634e}.busy{background:#ffe4c9;color:#954412}.off{color:#727e85}.mine{background:#24599b;color:white}.chosen{outline:2px solid #073e45}#info{font-weight:600}#msg{color:#843b0e;background:#fff3dc;border-radius:12px;padding:12px}#msg:empty{display:none}p{margin:10px 0}footer{padding:0 8px;font-size:13px}span{border-radius:5px;padding:3px;font-size:12px}
+main{max-width:580px}article{padding:14px 0;border-top:1px solid #d8e6e3;overflow-wrap:anywhere}article button{margin:5px 6px 0 0;font-size:14px;padding:9px}.yes{color:white;background:#007465}.no{background:#fff0eb;color:#a23612}summary{cursor:pointer;font-weight:650;padding:10px 0}#balance{color:#08634e;font-weight:600}#msg{overflow-wrap:anywhere}#msg:empty{display:none}#grid button{padding:10px 0}.pending{background:#7655ab;color:white}button:focus-visible{outline:3px solid #eb904e}#tools{position:sticky;top:0;background:white;padding:8px 0;z-index:1}h2{font-size:18px}form{margin:0}
+#types{display:flex;gap:5px;margin:14px 0}#types button{flex:1;padding:12px 3px;font-size:14px}#types [aria-pressed=true]{background:#075754;color:white}textarea{width:100%;border-radius:12px;background:#eef3f4;padding:12px;font:inherit;border:0;margin:8px 0;resize:vertical}#hours{background:#f5f9f9;border-radius:14px;padding:16px}#hours p{font-size:14px}article p{white-space:pre-wrap;background:#f1f7f5;padding:10px;border-radius:10px}#kindFilter{margin-top:6px}
+body{background:linear-gradient(170deg,#e0ebf7,#f6f9fc 55%);min-height:100vh;color:#112d4a;font-size:16px}main{margin:0 auto;padding:clamp(10px,4vw,22px) 12px max(24px,env(safe-area-inset-bottom))}header{background:radial-gradient(ellipse at 10% 0%,#075680,#052449 65%);border-bottom:3px solid #ecba57;padding:22px 18px;display:flex;align-items:center;gap:14px}header img{border-radius:22%;width:clamp(75px,22vw,108px);box-shadow:0 5px 14px #00142a88}header small{color:#ffda8b;font-size:11px}#intro{font-size:13px;line-height:1.45}h1{line-height:1.18;font-size:26px;margin:5px 0 9px}section{box-shadow:0 5px 20px #1848760c;padding:18px}#login h2{margin:0 0 12px;font-size:21px}input,textarea,select{background:#f1f5fa;border:1px solid #dce5ee;font-size:16px}.cta,#types [aria-pressed=true]{background:#063768}.cta{margin-top:9px;padding:14px}#tools{font-size:13px;flex-wrap:wrap}#tools b{font-size:15px;overflow-wrap:anywhere}#types button{padding:14px 0;font-size:13px}#install{padding:8px 14px;margin-bottom:12px;border:1px solid #cfddea;border-radius:16px;background:#fff;font-size:14px}#install summary{color:#034478}#install p{line-height:1.6}#installBtn{background:#0a447a;color:white;width:100%;margin:6px 0}footer{color:#485d71}#state{font-size:14px;color:#8d3f11}#grid button{min-height:42px}#grid{gap:3px}#types{gap:3px}#panel{padding:14px}#info{font-size:14px}#slot{margin:4px}#hours{padding:12px}#balance{font-size:14px}#uid{text-transform:uppercase}@media(display-mode:standalone){#install{display:none}}</style><main><header><img src="./192.png" alt=""><div><small>LÀNG HẢI SẢN MIX</small><h1>Bản dùng thử</h1><div id="intro">Nghỉ phép • Đi trễ • Về sớm</div></div></header>
+<section><b>Bản thử • Không ghi đơn thật • 04/01/2027 • 08h00</b><p>Dữ liệu giả, tải lại để làm mới. Không nhập mật khẩu thật.</p><p><a href="./">Về trang chính</a></p><div id="mock"></div></section><section id="login"><h2>Đăng nhập</h2><form id="auth"><label>Mã tài khoản<input id="uid" autocomplete="username" required placeholder="Ví dụ NV01"></label><label>Mật khẩu riêng<input id="pwd" type="password" autocomplete="current-password" required></label><button class="cta">Đăng nhập</button></form></section>
+<p id="msg" role="status"></p>
+<section id="panel" hidden><div id="tools" class="row"><b id="who"></b><button id="reload">Cập nhật</button><button id="exit">Thoát</button></div>
+<div id="staff"><div id="types"><button aria-pressed="true">Nghỉ phép</button><button aria-pressed="false">Đi trễ</button><button aria-pressed="false">Về sớm</button></div>
+<form id="hours" hidden>
+<label>Ngày xin phép<input type="date" id="hday" required></label>
+<label><b id="when">Giờ dự kiến đến làm</b><input type="time" id="htime" required></label>
+<label><b id="why">Lý do đi trễ</b><textarea id="note" maxlength="500" rows="3" required></textarea></label>
+<p>Được gửi trong ngày trước giờ dự kiến. Không trừ phép năm. Chỉ bạn và Admin xem được lý do.</p>
+<button class="cta" id="submitHour">Gửi quản lý duyệt</button></form>
+<div id="leave"><p>2 ngày/tháng. Nghỉ liền ngày hoặc vượt hạn mức cần duyệt.</p><p><select id="month" aria-label="Tháng"></select></p><p id="balance"></p>
+<div class="row"><span class="free">Trống</span><span class="busy">Đã có người</span><span class="mine">Đã duyệt</span><span class="pending">Chờ duyệt</span></div>
+<div id="grid"></div><label>Số ngày liên tiếp <select id="count"><option value="1">1 ngày</option><option value="2">2 ngày</option><option value="3">3 ngày</option><option value="4">4 ngày</option><option value="5">5 ngày</option></select></label>
+<p id="info"></p><button class="cta" id="book" disabled>Gửi đăng ký</button></div></div>
+<div id="admin" hidden><details id="accounts"><summary id="summary">Tài khoản nhân sự</summary><form id="add"><label>Tên nhân viên<input id="person" required maxlength="70"></label><select id="slot" aria-label="Mã nhân viên"></select> <button class="yes">Cấp tài khoản</button></form><p>Với mã có sẵn, lấy mật khẩu từ bảng cấp tài khoản riêng. Chỉ gửi cho đúng người.</p><div id="list"></div></details></div>
+<h2 id="heading"></h2><select id="filter" aria-label="Lọc trạng thái"><option>Tất cả</option><option>CHỜ DUYỆT</option><option>ĐÃ DUYỆT</option><option>TỪ CHỐI</option><option>ĐÃ HỦY</option></select><select id="kindFilter" aria-label="Lọc loại đơn"><option>Tất cả loại đơn</option><option>Nghỉ phép</option><option>Đi trễ</option><option>Về sớm</option></select><div id="history"></div></section>
+<footer>Nghỉ ốm và việc khẩn cấp vui lòng báo trực tiếp quản lý. Đăng xuất sau khi dùng máy chung.</footer></main>
+<script>function calendar_(today,years,extra,orders){
+ const result={}
+ for(const row of years){
+  const [year,start,hung,sep,open]=row
+  if(open!=='MỞ'||!/^20\d\d$/.test(year))continue
+  const check=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&d.startsWith(year+'-')&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
+  if(![start,hung,sep].every(check)||!['09-01','09-03'].includes(sep.slice(5)))continue
+  const holidays={'01-01':'Tết Dương lịch','04-30':'Lễ 30/4','05-01':'Quốc tế Lao động','09-02':'Quốc khánh','11-24':'Ngày Văn hóa Việt Nam',[hung.slice(5)]:'Giỗ Tổ Hùng Vương',[sep.slice(5)]:'Quốc khánh'}
+  for(let i=0;i<5;i++)holidays[new Date(Date.parse(start)+86400000*i).toISOString().slice(5,10)]='Tết Nguyên đán'
+  for(let t=Date.parse(year+'-01-01');t<Date.parse((+year+1)+'-01-01');t+=86400000){
+   const date=new Date(t),d=date.toISOString().slice(0,10)
+   if(d>=today)result[d]=holidays[d.slice(5)]||([0,6].includes(date.getUTCDay())?'Cuối tuần':'')
+  }
+ }
+ for(const [d] of extra)if(d in result)result[d]='Ngày công ty khóa'
+ for(const [d,v] of Object.entries(result))if(!v&&Date.parse(d)-Date.parse(today)<259200000)result[d]='Cần đăng ký trước ít nhất 3 ngày'
+ return result
+}
+const WAIT='CHỜ DUYỆT', YES='ĐÃ DUYỆT', NO='TỪ CHỐI', CANCEL='ĐÃ HỦY'
+function active_(r){return [WAIT,YES].includes(r.status)}
+function shift_(d,i){return new Date(Date.parse(d)+i*86400000).toISOString().slice(0,10)}
+function require_(ok,s){if(!ok)throw Error(s)}
+function leave_(o){return !o.kind||o.kind==='Nghỉ phép'}
+function checkHour_(o,orders,base,now,submit){
+ const d=o.dates[0]
+ require_(typeof d==='string'&&(base[d]===''||base[d]==='Cần đăng ký trước ít nhất 3 ngày'),base[d]&&typeof base[d]==='string'?base[d]:'Ngày chưa mở hoặc đã qua.')
+ require_(typeof o.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(o.time),'Chọn giờ hợp lệ.')
+ if(submit)require_(d+' '+o.time>now.slice(0,16),'Giờ dự kiến phải sau thời điểm gửi.')
+ for(const x of orders.filter(x=>x!==o&&x.user===o.user&&active_(x)&&x.dates.includes(d))){
+  require_(!leave_(x),'Bạn đã có đơn nghỉ cả ngày.')
+  require_(x.kind!==o.kind,'Bạn đã có đơn cùng loại trong ngày này.')
+  require_(o.kind==='Đi trễ'?o.time<x.time:o.time>x.time,'Giờ đến phải trước giờ về.')
+ }
+}
+function handle_(db,user,p,now,uid,newKey){
+ const admin=user.id==='ADMIN',today=now.slice(0,10),people=db.people,orders=db.orders
+ const base=calendar_(today,db.years,db.extra,[])
+ const taken=(d,except)=>orders.some(o=>o!==except&&leave_(o)&&active_(o)&&o.dates.includes(d))
+ let message='',secret='',changed=null
+ const action=p.action
+ if(action==='hour'){
+  require_(!admin&&['Đi trễ','Về sớm'].includes(p.kind),'Loại đơn không hợp lệ.')
+  require_(typeof p.note==='string'&&p.note.trim().length>0&&p.note.trim().length<=500,'Nhập lý do từ 1 đến 500 ký tự.')
+  changed={id:uid(),user:user.id,name:user.name,kind:p.kind,time:p.time,note:p.note.trim(),dates:[p.day],status:WAIT,reason:'',created:now,updated:now,by:user.id}
+  checkHour_(changed,orders,base,now,true)
+  orders.push(changed)
+  message='Đã gửi đơn '+p.kind.toLowerCase()+' lúc '+p.time+' ngày '+p.day.split('-').reverse().join('/')+'. Chờ quản lý duyệt.'
+ }else if(action==='book'){
+  require_(!admin,'Tài khoản quản trị không đăng ký nghỉ.')
+  require_(typeof p.day==='string'&&Object.prototype.hasOwnProperty.call(base,p.day)&&Number.isInteger(p.count)&&p.count>=1&&p.count<=5,'Chọn lại ngày và số ngày.')
+  const dates=Array.from({length:p.count},(_,i)=>shift_(p.day,i))
+  for(const d of dates){
+   require_(base[d]==='',d+' • '+(base[d]||'Chưa mở lịch'))
+   require_(!orders.some(x=>x.user===user.id&&!leave_(x)&&active_(x)&&x.dates.includes(d)),'Đã có đơn đi trễ hoặc về sớm. Liên hệ Admin để hủy trước.')
+   require_(!taken(d),d+' • Đã có người đăng ký.')
+  }
+  const mine=orders.filter(o=>o.user===user.id&&leave_(o)&&active_(o)).flatMap(o=>o.dates)
+  const reasons=[]
+  if(dates.length>1||mine.some(d=>Math.abs(Date.parse(d)-Date.parse(p.day))===86400000))reasons.push('Nghỉ liên tiếp')
+  for(const m of new Set(dates.map(d=>d.slice(0,7))))if(mine.concat(dates).filter(d=>d.startsWith(m)).length>2)reasons.push('Vượt 2 ngày tháng '+m.slice(5)+'/'+m.slice(0,4))
+  const status=reasons.length?WAIT:YES
+  changed={id:uid(),user:user.id,name:user.name,kind:'Nghỉ phép',time:'',note:'',dates,status,reason:reasons.join(' • '),created:now,updated:now,by:reasons.length?user.id:'Tự động'}
+  orders.push(changed)
+  message=reasons.length?'Chờ quản lý duyệt. '+changed.reason:'Đã tự động duyệt ngày '+p.day.split('-').reverse().join('/')+'.'
+ }else if(action!=='view'){
+  require_(admin,'Chỉ Admin được thực hiện thao tác này.')
+  if(['approve','reject','cancel'].includes(action)){
+   const o=orders.find(x=>x.id===p.id)
+   require_(o&&(o.status===WAIT||action==='cancel'&&o.status===YES),'Đơn đã thay đổi. Vui lòng tải lại.')
+   if(action==='approve'){
+    require_(people.some(x=>x.id===o.user&&x.enabled),'Tài khoản đang khóa.')
+    if(!leave_(o))checkHour_(o,orders,base,now,false)
+    else for(const d of o.dates)require_((base[d]===''||base[d]==='Cần đăng ký trước ít nhất 3 ngày')&&!taken(d,o),'Không thể duyệt ngày '+d+'. Kiểm tra lịch khóa và đơn trùng.')
+   }
+   o.status={approve:YES,reject:NO,cancel:CANCEL}[action];o.by='ADMIN';o.updated=now;changed=o;message=o.status
+  }else{
+   require_(['activate','add','reset','disable','enable'].includes(action),'Thao tác không hợp lệ.')
+   let a=people.find(x=>x.id===p.id)
+   if(action==='add'){
+    const id='NV'+String(people.length).padStart(2,'0')
+    require_(!people.some(x=>x.id===id),'Trùng mã nhân sự.')
+    a={id,name:'',enabled:false};people.push(a)
+   }
+   require_(a&&a.id!=='ADMIN','Chọn một tài khoản nhân viên.')
+   if(['add','activate'].includes(action)){
+    require_(!a.name&&typeof p.name==='string'&&/^[\p{L}\p{M}0-9 .()_-]{1,70}$/u.test(p.name.trim())&&/^[\p{L}]/u.test(p.name.trim()),'Nhập tên hợp lệ hoặc tải lại danh sách.')
+    a.name=p.name.trim();a.enabled=true
+   }
+   if(action==='disable')a.enabled=false
+   if(action==='enable'){require_(a.name,'Chưa có tên.');a.enabled=true}
+   if(['reset','add'].includes(action))secret=newKey(a)
+   a.version=(a.version||0)+1;a.updated=now;changed=a;message='Đã cập nhật '+a.id
+   if(secret)secret=a.id+' • '+secret
+  }
+ }
+ const days={...base}
+ for(const o of orders.filter(o=>active_(o)&&leave_(o)))for(const d of o.dates)if(d in days)days[d]='Đã có người đăng ký'
+ const visible=orders.filter(o=>admin||o.user===user.id).slice().reverse()
+ const own=visible.filter(o=>active_(o)&&leave_(o))
+ const out={today,admin,name:user.name,id:user.id,days,message,secret,orders:visible,mine:own.flatMap(o=>o.dates),waiting:own.filter(o=>o.status===WAIT).flatMap(o=>o.dates)}
+ if(admin)out.people=people.filter(a=>a.id!=='ADMIN').map(({name,id,enabled})=>({name,id,enabled}))
+ return {out,changed}
+}
+
+const db={people:[{id:'ADMIN',name:'Quản lý',enabled:true},{id:'NV01',name:'An',enabled:true},{id:'NV02',name:'Bình',enabled:true},{id:'NV03',name:'',enabled:false}],orders:[],years:[['2027','2027-02-04','2027-04-16','2027-09-03','MỞ']],extra:[['2027-01-15']]}
+function demo(){
+ document.getElementById('login').hidden=true
+ const m=document.getElementById('mock');m.replaceChildren()
+ for(const a of db.people.filter(x=>x.enabled)){
+ const b=document.createElement('button');b.textContent=a.name+' · '+a.id;b.onclick=()=>{clearSession();token=a.id;run()};m.append(b)}
+}
+
+const $=id=>document.getElementById(id)
+let data,pick='',token='',busy=false
+const fmt=d=>d.split('-').reverse().join('/')
+function notice(t){$('msg').textContent=t;if(t)$('msg').scrollIntoView({block:'nearest'})}
+function lock(b){busy=b;$('login').inert=b;$('panel').inert=b}
+let kind='Nghỉ phép'
+function setKind(k){
+ kind=k
+ for(const b of $('types').children)b.setAttribute('aria-pressed',String(b.textContent===k))
+ $('hours').hidden=k==='Nghỉ phép';$('leave').hidden=k!=='Nghỉ phép'
+ $('when').textContent=k==='Đi trễ'?'Giờ dự kiến đến làm':'Giờ dự kiến ra về'
+ $('why').textContent='Lý do '+k.toLowerCase()+' (bắt buộc)'
+ $('note').placeholder=k==='Đi trễ'?'Ví dụ: Xe hư, em đang chờ sửa.':'Ví dụ: Em cần đón con sớm.'
+ $('hours').reset();notice('')
+ if(data)$('hday').value=data.today
+}
+for(const b of $('types').children)b.onclick=()=>setKind(b.textContent)
+$('hours').onsubmit=e=>{
+ e.preventDefault()
+ const day=$('hday').value,time=$('htime').value,note=$('note').value.trim()
+ if(!note)return notice('Vui lòng nhập lý do.')
+ if(confirm(kind+' • '+fmt(day)+' • '+time+' — Gửi quản lý duyệt?'))run({action:'hour',kind,day,time,note})
+}
+function clearSession(){
+ data=null;token='';pick='';$('login').hidden=false;$('panel').hidden=true
+ for(const k of ['grid','list','slot','history','who','balance','info','month','heading','summary'])$(k).replaceChildren()
+ setKind('Nghỉ phép');$('kindFilter').selectedIndex=0;$('auth').reset();$('add').reset();$('count').value='1';$('filter').selectedIndex=0;$('accounts').open=false
+ $('intro').textContent='Nghỉ phép • Đi trễ • Về sớm';notice('')
+}
+function fail(e){lock(false);if(e.message.includes('Hết phiên'))clearSession();notice(e.message.replace(/^.*?Error: /,''))}
+function run(p={action:'view'}){
+ if(busy)return
+ lock(true);notice('Đang xử lý…')
+ try{
+ const r=handle_(db,db.people.find(a=>a.id===token),p,'2027-01-04 08:00:00',()=>String(db.orders.length+1),()=> 'MÃ MÔ PHỎNG')
+ render(JSON.parse(JSON.stringify(r.out)));demo()
+ }catch(e){fail(e);demo()}
+}
+$('exit').onclick=()=>{clearSession();demo()}
+demo()
+$('reload').onclick=()=>run()
+function render(r){
+ lock(false);data=r;$('login').hidden=true;$('panel').hidden=false;$('staff').hidden=r.admin;$('admin').hidden=!r.admin
+ $('who').textContent=r.name+' · '+r.id
+ $('intro').textContent=r.admin?'Quản trị • Chỉ anh có quyền duyệt, từ chối và hủy đơn.':'Nghỉ phép báo trước 3 ngày. Đi trễ và về sớm cần quản lý duyệt.'
+ $('hday').min=r.today
+ if(r.message.startsWith('Đã gửi đơn')){$('hours').reset();$('kindFilter').selectedIndex=0;$('filter').selectedIndex=0}
+ if(!$('hday').value)$('hday').value=r.today
+ notice(r.message)
+ if(r.secret)alert('Lưu ngay, mật khẩu chỉ hiện lần này. '+r.secret)
+ if(r.admin)people()
+ else{
+ const m=$('month'),old=m.value;m.replaceChildren()
+ for(const t of [...new Set(Object.keys(data.days).sort().map(d=>d.slice(0,7)))])m.add(new Option('Tháng '+t.slice(5)+' / '+t.slice(0,4),t,false,t===old))
+ draw()
+ }
+ historyList()
+}
+function button(parent,label,p,type){
+ const b=document.createElement('button');b.textContent=label;b.className=type
+ b.onclick=()=>{if(confirm(label+' • '+parent.firstChild.textContent+'?'))run(p)};parent.append(b)
+}
+function article(parent,text){
+ const a=document.createElement('article'),b=document.createElement('b');b.textContent=text;a.append(b,document.createElement('br'));$(parent).append(a);return a
+}
+function people(){
+ $('list').replaceChildren();$('slot').replaceChildren();$('person').value=''
+ $('summary').textContent='Quản lý nhân sự • '+data.people.filter(x=>x.enabled).length+' đang hoạt động'
+ for(const x of data.people){
+ if(!x.name){$('slot').add(new Option(x.id,x.id));continue}
+ const a=article('list',x.id+' • '+x.name+(x.enabled?'':' (đã khóa)'))
+ button(a,x.enabled?'Khóa':'Mở lại',{action:x.enabled?'disable':'enable',id:x.id},'')
+ button(a,'Cấp lại mật khẩu',{action:'reset',id:x.id},'no')
+ }
+ $('slot').add(new Option('Tạo mã mới','new'))
+}
+$('add').onsubmit=e=>{e.preventDefault();const id=$('slot').value,name=$('person').value.trim();if(confirm('Cấp '+id+' cho '+name+'?'))run({action:id==='new'?'add':'activate',id,name})}
+function historyList(){
+ const n=data.orders.filter(o=>o.status==='CHỜ DUYỆT').length
+ $('heading').textContent=(data.admin?'Đơn toàn công ty':'Đơn của tôi')+' • '+n+' chờ duyệt'
+ $('history').replaceChildren()
+ const items=data.orders.filter(o=>!$('kindFilter').selectedIndex||o.kind===$('kindFilter').value).filter(o=>$('filter').selectedIndex===0||o.status===$('filter').value).sort((a,b)=>Number(b.status==='CHỜ DUYỆT')-Number(a.status==='CHỜ DUYỆT'))
+ if(!items.length)$('history').textContent='Chưa có đơn phù hợp.'
+ for(const o of items){
+ const a=article('history',o.name+' · '+o.user+' • '+o.kind+' • '+o.dates.map(fmt).join(', ')+(o.time?' lúc '+o.time:''))
+ if(o.note){const reason=document.createElement('p');reason.textContent='Lý do: '+o.note;a.append(reason)}
+ a.append(o.status+(o.reason?' • '+o.reason:''),document.createElement('br'),'Gửi lúc '+o.created,document.createElement('br'))
+ if(!data.admin)continue
+ if(o.status==='CHỜ DUYỆT'){
+ button(a,'Duyệt',{action:'approve',id:o.id},'yes');button(a,'Từ chối',{action:'reject',id:o.id},'no')}
+ if(['ĐÃ DUYỆT','CHỜ DUYỆT'].includes(o.status))button(a,'Hủy đơn',{action:'cancel',id:o.id},'no')
+ }
+}
+$('kindFilter').onchange=$('filter').onchange=historyList
+function draw(){
+ const m=$('month').value,g=$('grid');g.replaceChildren();pick='';$('book').disabled=true
+ const used=data.mine.filter(d=>d.startsWith(m)).length,wait=data.waiting.filter(d=>d.startsWith(m)).length
+ $('balance').textContent=m?'Đã duyệt '+(used-wait)+' ngày • Chờ '+wait+' • Còn '+Math.max(0,2-used)+' ngày trong hạn mức':''
+ $('info').textContent=m?'Chọn ngày bắt đầu màu xanh lá.':'Chưa mở lịch. Liên hệ quản lý.'
+ if(!m)return
+ for(const s of ['T2','T3','T4','T5','T6','T7','CN']){const a=document.createElement('strong');a.textContent=s;g.append(a)}
+ for(const d of Object.keys(data.days).sort().filter(d=>d.startsWith(m))){
+ const b=document.createElement('button'),v=data.waiting.includes(d)?'Chờ duyệt':data.mine.includes(d)?'Đã duyệt':data.days[d]
+ b.style.gridColumn=(new Date(d).getUTCDay()+6)%7+1;b.textContent=+d.slice(-2);b.title=v||'Còn trống'
+ b.className=data.waiting.includes(d)?'pending':data.mine.includes(d)?'mine':!v?'free':v.startsWith('Đã')?'busy':'off'
+ b.onclick=()=>{notice('');g.querySelector('.chosen')?.classList.remove('chosen');b.classList.add('chosen');pick=d;preview()};g.append(b)}
+}
+function preview(){
+ if(!pick)return
+ const dates=Array.from({length:+$('count').value},(_,i)=>new Date(Date.parse(pick)+i*86400000).toISOString().slice(0,10))
+ const bad=dates.find(d=>data.days[d]!=='')
+ $('book').disabled=!!bad
+ const review=dates.length>1||data.mine.some(d=>Math.abs(Date.parse(d)-Date.parse(pick))===86400000)||data.mine.filter(d=>d.startsWith(pick.slice(0,7))).length>=2
+ $('info').textContent=bad?fmt(bad)+' • '+(data.waiting.includes(bad)?'Đang chờ duyệt':data.mine.includes(bad)?'Bạn đã được duyệt':data.days[bad]||'Chưa mở lịch'):dates.map(fmt).join(', ')+' • '+(review?'Cần quản lý duyệt':'Đủ điều kiện tự duyệt')
+}
+$('month').onchange=draw;$('count').onchange=preview
+$('book').onclick=()=>{if(pick&&confirm($('info').textContent+' — Gửi đơn?'))run({action:'book',day:pick,count:+$('count').value})}
+</script></html>
