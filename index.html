@@ -25,7 +25,7 @@ body{background:linear-gradient(170deg,#e0ebf7,#f6f9fc 55%);min-height:100vh;col
 <div id="added" role="status" aria-live="polite" hidden></div><form id="add"><label>Tên nhân viên<input id="person" required maxlength="70" autocomplete="off"></label>
 <label>Mã nhân viên<select id="slot"></select></label>
 <button class="cta">Thêm nhân viên</button><p>Chọn mã trống hoặc tạo mã mới, sau đó đặt mật khẩu riêng.</p></form>
-<div id="list"></div><details id="removed"><summary>Nhân viên đã xóa</summary><div id="trash"></div></details></details></div>
+<div id="list"></div><details id="removed"><summary>Lịch sử nhân viên đã xóa</summary><div id="trash"></div></details></details></div>
 <dialog id="credentials"><form id="updateKey" autocomplete="off">
 <h2 id="pwtitle"></h2><p id="pwhelp"></p>
 <label id="oldLabel">Mật khẩu ADMIN hiện tại<input id="oldKey" type="password" autocomplete="current-password" maxlength="100"></label>
@@ -35,8 +35,8 @@ body{background:linear-gradient(170deg,#e0ebf7,#f6f9fc 55%);min-height:100vh;col
 <p role="alert" id="pwerror"></p>
 <div class="row"><button type="button" id="cancelKey">Hủy</button><button class="yes" id="saveKey">Lưu</button></div>
 </form></dialog>
-<h2 id="heading"></h2><select id="filter" aria-label="Lọc trạng thái"><option>Tất cả</option><option>CHỜ DUYỆT</option><option>ĐÃ DUYỆT</option><option>TỪ CHỐI</option><option>ĐÃ HỦY</option></select><select id="kindFilter" aria-label="Lọc loại đơn"><option>Tất cả loại đơn</option><option>Nghỉ phép</option><option>Đi trễ</option><option>Về sớm</option></select><div id="history"></div></section>
-<button id="installBtn" hidden>Cài Lịch nghỉ phép lên điện thoại</button><details id="install"><summary>Thêm vào màn hình chính</summary><p>Mở bằng Safari hoặc Chrome bên ngoài Zalo.</p><p><b>iPhone</b> • Trong Safari chọn Chia sẻ → Thêm vào MH chính → bật Mở dưới dạng ứng dụng web nếu có → Thêm.</p><p><b>Android</b> • Trong Chrome chọn ⋮ → Thêm vào màn hình chính → Cài đặt hoặc Tạo lối tắt.</p></details><footer>Nghỉ ốm và việc khẩn cấp vui lòng báo trực tiếp quản lý. Đăng xuất sau khi dùng máy chung. · V6.2</footer></main>
+<p id="past" hidden><b id="pastLabel"></b> <button id="allPeople">Xem tất cả</button></p><h2 id="heading"></h2><select id="filter" aria-label="Lọc trạng thái"><option>Tất cả</option><option>CHỜ DUYỆT</option><option>ĐÃ DUYỆT</option><option>TỪ CHỐI</option><option>ĐÃ HỦY</option></select><select id="kindFilter" aria-label="Lọc loại đơn"><option>Tất cả loại đơn</option><option>Nghỉ phép</option><option>Đi trễ</option><option>Về sớm</option></select><div id="history"></div></section>
+<button id="installBtn" hidden>Cài Lịch nghỉ phép lên điện thoại</button><details id="install"><summary>Thêm vào màn hình chính</summary><p>Mở bằng Safari hoặc Chrome bên ngoài Zalo.</p><p><b>iPhone</b> • Trong Safari chọn Chia sẻ → Thêm vào MH chính → bật Mở dưới dạng ứng dụng web nếu có → Thêm.</p><p><b>Android</b> • Trong Chrome chọn ⋮ → Thêm vào màn hình chính → Cài đặt hoặc Tạo lối tắt.</p></details><footer>Nghỉ ốm và việc khẩn cấp vui lòng báo trực tiếp quản lý. Đăng xuất sau khi dùng máy chung. · V6.3</footer></main>
 <script>
 const $=id=>document.getElementById(id)
 let data,pick='',token='',busy=false
@@ -62,7 +62,7 @@ $('hours').onsubmit=e=>{
  if(confirm(kind+' • '+fmt(day)+' • '+time+' — Gửi quản lý duyệt?'))run({action:'hour',kind,day,time,note})
 }
 function clearSession(){
- syncNo++;showAdded('')
+ personFilter='';$('past').hidden=true;$('pastLabel').textContent='';syncNo++;showAdded('')
  $('credentials').close();$('updateKey').reset();$('trash').replaceChildren();$('removed').open=false;$('pwtitle').textContent='';data=null;token='';pick='';$('login').hidden=false;$('panel').hidden=true
  for(const k of ['grid','list','slot','history','who','balance','info','month','heading','summary'])$(k).replaceChildren()
  setKind('Nghỉ phép');$('kindFilter').selectedIndex=0;$('auth').reset();$('add').reset();$('count').value='1';$('filter').selectedIndex=0;$('accounts').open=false
@@ -92,7 +92,7 @@ function render(r){
  if(!$('hday').value)$('hday').value=r.today
  notice(r.message)
  if(r.secret)alert('Lưu ngay, mật khẩu chỉ hiện lần này. '+r.secret)
- if(r.admin)people()
+ if(r.admin){people();if(r.message.startsWith('Đã trả ')){const code=r.message.split(' ')[2];if(r.people.some(x=>x.id===code&&!x.name))$('slot').value=code;showAdded(r.message)}}
  else{
  const m=$('month'),old=m.value;m.replaceChildren()
  for(const t of [...new Set(Object.keys(data.days).sort().map(d=>d.slice(0,7)))])m.add(new Option('Tháng '+t.slice(5)+' / '+t.slice(0,4),t,false,t===old))
@@ -117,10 +117,10 @@ async function proof(id,key){
  const salt=await post({method:'salt',id})
  return salt?derive(id,key,salt):key
 }
-let task=null
-function openKey(action,id,title,name=''){
+let task=null,personFilter=''
+function openKey(action,id,title,name='',person=''){
  const owner=action==='ownerPassword'
- task={action,id,name}
+ task={action,id,name,person,version:data.people?.find(x=>x.id===id)?.version}
  $('updateKey').reset();$('pwtitle').textContent=title
  $('oldLabel').hidden=!owner;$('oldKey').required=owner
  $('pwhelp').textContent='Dùng cụm từ dễ nhớ từ '+(owner?12:8)+' ký tự, tối đa 100 ký tự.'+(owner?' Sau khi đổi, anh cần đăng nhập lại.':' Chỉ gửi riêng cho nhân viên này.')
@@ -209,13 +209,21 @@ function people(){
  $('summary').textContent='Quản lý nhân sự • '+data.people.filter(x=>x.enabled).length+' đang hoạt động'
  const mk=(a,label,fn,cls='')=>{const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;a.append(b)}
  for(const x of [...data.people].sort((a,b)=>Number(a.id.slice(2))-Number(b.id.slice(2)))){
+ for(const old of x.archive||[]){
+  const text=old.name+' • '+old.person
+  const box=article('trash',text)
+  box.append('Xóa ngày '+(old.deleted?fmt(old.deleted.slice(0,10)):'chưa ghi nhận'),document.createElement('br'))
+  mk(box,'Xem lịch sử',()=>{personFilter=old.person;$('pastLabel').textContent='Hồ sơ cũ • '+text;$('filter').selectedIndex=0;$('kindFilter').selectedIndex=0;historyList();$('past').scrollIntoView({block:'center'})})
+  if(!x.name)mk(box,'Khôi phục',()=>openKey('restore',x.id,'Khôi phục '+text,'',old.person))
+  else box.append(document.createElement('br'),'Mã '+x.id+' đã cấp lại.')
+ }
  if(!x.name){$('slot').add(new Option(x.id,x.id));continue}
  const label=x.id+' • '+x.name
- if(x.removed){const a=article('trash',label);mk(a,'Khôi phục',()=>openKey('restore',x.id,'Khôi phục '+label));continue}
+
  const a=article('list',label+(x.enabled?'':' (đã khóa)'))
  mk(a,'Đặt mật khẩu',()=>openKey('password',x.id,'Đặt mật khẩu • '+label),'yes')
- button(a,x.enabled?'Khóa':'Mở lại',{action:x.enabled?'disable':'enable',id:x.id},'')
- mk(a,'Xóa nhân viên',()=>{if(confirm('Xóa '+label+'? Tài khoản bị ngắt truy cập. Lịch sử đơn vẫn được giữ. Có thể khôi phục bằng mật khẩu mới.'))run({action:'remove',id:x.id})},'no')
+ button(a,x.enabled?'Khóa':'Mở lại',{action:x.enabled?'disable':'enable',id:x.id,version:x.version},'')
+ mk(a,'Xóa nhân viên',()=>{if(confirm('Xóa '+label+'? Mã sẽ được trả về danh sách trống. Người mới không thấy đơn cũ. Chỉ khôi phục được khi mã còn trống.'))run({action:'remove',id:x.id,version:x.version})},'no')
  }
  const next='NV'+String(data.people.length+1).padStart(2,'0')
  $('slot').add(new Option('Tạo mã mới • '+next,'new'))
@@ -223,17 +231,21 @@ function people(){
  if(!$('trash').children.length)$('trash').textContent='Chưa có nhân viên đã xóa.'
 }
 $('add').onsubmit=e=>{e.preventDefault();const id=$('slot').value,name=$('person').value.trim(),fresh=id==='new',code=fresh?'NV'+String(data.people.length+1).padStart(2,'0'):id;openKey(fresh?'add':'activate',code,'Thêm '+name+' • '+code,name)}
+$('allPeople').onclick=()=>{personFilter='';historyList()}
 function historyList(){
- const n=data.orders.filter(o=>o.status==='CHỜ DUYỆT').length
- $('heading').textContent=(data.admin?'Đơn toàn công ty':'Đơn của tôi')+' • '+n+' chờ duyệt'
+ if(!data.admin||!data.people.some(x=>x.archive?.some(old=>old.person===personFilter)))personFilter=''
+ $('past').hidden=!personFilter
+ const rows=data.orders.filter(o=>!personFilter||o.person===personFilter)
+ const n=rows.filter(o=>o.status==='CHỜ DUYỆT').length
+ $('heading').textContent=(personFilter?'Đơn người cũ':data.admin?'Đơn toàn công ty':'Đơn của tôi')+' • '+n+' chờ duyệt'
  $('history').replaceChildren()
- const items=data.orders.filter(o=>!$('kindFilter').selectedIndex||o.kind===$('kindFilter').value).filter(o=>$('filter').selectedIndex===0||o.status===$('filter').value).sort((a,b)=>Number(b.status==='CHỜ DUYỆT')-Number(a.status==='CHỜ DUYỆT'))
+ const items=rows.filter(o=>!$('kindFilter').selectedIndex||o.kind===$('kindFilter').value).filter(o=>$('filter').selectedIndex===0||o.status===$('filter').value).sort((a,b)=>Number(b.status==='CHỜ DUYỆT')-Number(a.status==='CHỜ DUYỆT'))
  if(!items.length)$('history').textContent='Chưa có đơn phù hợp.'
  for(const o of items){
- const a=article('history',o.name+' · '+o.user+' • '+o.kind+' • '+o.dates.map(fmt).join(', ')+(o.time?' lúc '+o.time:''))
+ const a=article('history',o.name+' · '+(data.admin&&data.people.some(x=>x.archive?.some(old=>old.person===o.person))?o.person+' (đã xóa)':o.user)+' • '+o.kind+' • '+o.dates.map(fmt).join(', ')+(o.time?' lúc '+o.time:''))
  if(o.note){const reason=document.createElement('p');reason.textContent='Lý do: '+o.note;a.append(reason)}
  a.append(o.status+(o.reason?' • '+o.reason:''),document.createElement('br'),'Gửi lúc '+o.created,document.createElement('br'))
- if(!data.admin)continue
+ if(!data.admin||data.people.some(x=>x.archive?.some(old=>old.person===o.person)))continue
  if(o.status==='CHỜ DUYỆT'){
  button(a,'Duyệt',{action:'approve',id:o.id},'yes');button(a,'Từ chối',{action:'reject',id:o.id},'no')}
  if(['ĐÃ DUYỆT','CHỜ DUYỆT'].includes(o.status))button(a,'Hủy đơn',{action:'cancel',id:o.id},'no')
